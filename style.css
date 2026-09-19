@@ -1,0 +1,97 @@
+/*spaces*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*Header*/
+.browser-header {
+    background-color: #fca5ba;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-radius: 12px 12px 0px 0px;
+    font-family: sans-serif;
+    color:white;
+    margin-top: 25px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+/*header buttons*/
+.icon-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;  
+  margin-top: 4px; 
+}
+
+/*left and right header parts*/
+.header-left, .header-right {
+    display:flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/*header url bar*/
+.url-bar {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    min-width: 500px;
+    justify-content: space-between;
+    font-size: 20px;
+}
+
+.url-text {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.url-center {
+    display:flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.refresh-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+/*header pics*/
+.profile-avatar img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.header-logo img {
+    height: 60px;
+    width: auto;
+}
+
+/*tutle and search bar*/
