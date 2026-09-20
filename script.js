@@ -40,3 +40,12 @@ function typeEffect() {
 }
 
 document.addEventListener("DOMContentLoaded", typeEffect);
+
+// footer date
+document.addEventListener("DOMContentLoaded", () => {
+    const dateElement = document.getElementById("current-date");
+    const today = new Date();
+
+    const formattedDate = today.toLocaleDateString('en-CA'); // YYYY-MM-DD
+    dateElement.textContent = formattedDate;
+});
