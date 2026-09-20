@@ -154,4 +154,83 @@
     cursor: pointer;
 }
 
-/*?*/
+/*Tabs*/
+.cards-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    direction: rtl;
+}
+
+.cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card-wrapper {
+    position: relative;
+    border-radius: 16px;
+}
+
+.card-main{
+    position: relative;
+    z-index: 2;
+    background-color: #545454;
+    color: white;
+    font-family: 'Playpen Sans Arabic', cursive, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    border: none;
+    border-radius: 16px;
+    padding: 35px 20px;
+    width: 220px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-wrapper:hover .card-main {
+    transform: translateY(-4px);
+}
+
+/*Stacks coloring*/
+.card-wrapper::before,
+.card-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    z-index: 1;
+}
+
+.card-wrapper::before {
+    transform: translate(6px, -6px);
+}
+
+.card-wrapper::after {
+    transform: translate(12px, -12px);
+    opacity: 0.6;
+}
+
+.card-pink::before { background-color: #ffb6c1; }
+.card-pink::after { background-color: #ff85a2; }
+
+.card-yellow::before { background-color: #ffe893; }
+.card-yellow::after { background-color: #ffd447; }
+
+.card-blue::before { background-color: #cbebff; }
+.card-blue::after { background-color: #90d5ff; }
+
+.card-green::before { background-color: #d2f8d4; }
+.card-green::after { background-color: #9fe8a4; }
+
+.card-purple::before { background-color: #e3d7ff; }
+.card-purple::after { background-color: #bfa8ff; }
