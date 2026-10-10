@@ -245,3 +245,160 @@ footer{
     margin-top: 40px;
     direction: rtl;
 }
+
+/*Modal windows*/
+
+/* WHO?*/
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-window {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 750px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    direction: rtl;
+    font-family: 'Playpen Sans Arabic', cursive, sans-serif;
+}
+
+.who-header {
+    background-color: #92d8f0; 
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.who-header .modal-title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.who-header .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.who-top-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.who-card-img-wrapper {
+    flex: 1;
+}
+
+.who-card-img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    display: block;
+}
+
+.who-bio-wrapper {
+    flex: 1.2;
+}
+
+.who-title-extend {
+    font-size: 32px;
+    color: #4a4a4a;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+.who-bio-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.who-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 20px;
+}
+
+.who-col-title {
+    font-size: 22px;
+    color: #4a4a4a;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.edu-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edu-text {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.univ-logo {
+    width: 40px;
+    height: auto;
+}
+
+.edu-date {
+    font-size: 11px;
+    color: #888;
+    display: block;
+    margin-top: 5px;
+}
+
+/* الاهتمامات */
+.interests-list {
+    list-style: none;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* اللغات */
+.languages-flex {
+    display: flex;
+    gap: 15px;
+}
+
+.lang-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.lang-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a4a4a;
+}
+
+.lang-level {
+    font-size: 10px;
+    color: #888;
+}

@@ -49,3 +49,30 @@ document.addEventListener("DOMContentLoaded", () => {
     const formattedDate = today.toLocaleDateString('en-CA'); // YYYY-MM-DD
     dateElement.textContent = formattedDate;
 });
+
+//Modal windows
+
+// WHO?
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("info-modal");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+    const whoCard = document.getElementById("who-card");
+
+    if (whoCard && modal) {
+        whoCard.addEventListener("click", () => {
+            modal.style.display = "flex";
+        });
+    }
+
+    if (closeModalBtn && modal) {
+        closeModalBtn.addEventListener("click", () => {
+            modal.style.display = "none";
+        });
+    }
+
+    window.addEventListener("click", (e) => {
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+});
