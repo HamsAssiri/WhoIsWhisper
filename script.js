@@ -8,7 +8,8 @@ const greetings = [
     "سلام",         
     "Bonjour",     
     "こんにちは",   
-    "Hola"          
+    "Hola",  
+    "Merhaba"        
 ];
 
 const inputElement = document.getElementById("typewriter-input");
@@ -52,19 +53,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
 //Modal windows
 
-// WHO?
 document.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("info-modal");
     const closeModalBtn = document.getElementById("close-modal-btn");
+    const modalBody = document.getElementById("modal-body");
+    const modalTitle = document.getElementById("modal-title");
+
     const whoCard = document.getElementById("who-card");
 
-    if (whoCard && modal) {
+    // loading the extenral html inside the main index
+    function openModalWithPage(pageUrl, title) {
+        fetch(pageUrl)
+            .then(response => response.text())
+            .then(data => {
+                modalBody.innerHTML = data; // وضع المحتوى بداخل النافذة
+                modalTitle.textContent = title; // تغيير العنوان
+                modal.style.display = "flex"; // إظهار النافذة
+            })
+            .catch(error => {
+                console.error("حدث خطأ في تحميل الصفحة:", error);
+            });
+    }
+
+    // who
+    if (whoCard) {
         whoCard.addEventListener("click", () => {
-            modal.style.display = "flex";
+            openModalWithPage("who.html", "مين؟");
         });
     }
 
-    if (closeModalBtn && modal) {
+    if (closeModalBtn) {
         closeModalBtn.addEventListener("click", () => {
             modal.style.display = "none";
         });
