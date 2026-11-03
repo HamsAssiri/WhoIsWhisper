@@ -58,39 +58,85 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeModalBtn = document.getElementById("close-modal-btn");
     const modalBody = document.getElementById("modal-body");
     const modalTitle = document.getElementById("modal-title");
+    const modalHeader = document.getElementById("modal-header");
 
     const whoCard = document.getElementById("who-card");
+    const findMeCard = document.getElementById("find-me-card");
 
-    // loading the extenral html inside the main index
-    function openModalWithPage(pageUrl, title) {
+    // External HTML loading
+    function openModalWithPage(pageUrl, title, headerClass) {
         fetch(pageUrl)
-            .then(response => response.text())
+            .then(response => {
+                if (!response.ok) throw new Error("تعذر تحميل الصفحة");
+                return response.text();
+            })
             .then(data => {
-                modalBody.innerHTML = data; // وضع المحتوى بداخل النافذة
-                modalTitle.textContent = title; // تغيير العنوان
-                modal.style.display = "flex"; // إظهار النافذة
+                modalBody.innerHTML = data;
+                modalTitle.textContent = title;
+                
+                // header color depending on the card color
+                modalHeader.className = "modal-header " + headerClass;
+                
+                modal.style.display = "flex";
             })
             .catch(error => {
-                console.error("حدث خطأ في تحميل الصفحة:", error);
+                console.error("خطأ:", error);
             });
     }
 
     // who
     if (whoCard) {
         whoCard.addEventListener("click", () => {
-            openModalWithPage("who.html", "مين؟");
+            openModalWithPage("who.html", "مين؟", "who-header");
         });
     }
 
+    // find me
+    if (findMeCard) {
+        findMeCard.addEventListener("click", () => {
+            openModalWithPage("find-me.html", "وين تلاقيني؟", "find-me-header-theme");
+        });
+    }
+
+    // x button
     if (closeModalBtn) {
         closeModalBtn.addEventListener("click", () => {
             modal.style.display = "none";
         });
     }
-
+    // Clicking anywhere = exit
     window.addEventListener("click", (e) => {
         if (e.target === modal) {
             modal.style.display = "none";
         }
     });
+});
+
+//find me clicks 
+document.addEventListener("click", function(e) {
+    const socialItem = e.target.closest(".social-item, .email-bar-wrapper");
+    if (socialItem) {
+        const targetUrl = socialItem.getAttribute("data-url");
+        const targetName = socialItem.getAttribute("data-name");
+        
+        const modal = document.getElementById("custom-redirect-modal");
+        const msg = document.getElementById("redirect-msg");
+        const confirmBtn = document.getElementById("confirm-go-btn");
+        const cancelBtn = document.getElementById("cancel-go-btn");
+
+        if (modal && msg) {
+            msg.textContent = `يرغب متصفح همس بالانتقال إلى ${targetName}`;
+            modal.style.display = "flex";
+
+            // زر يلا !
+            confirmBtn.onclick = function() {
+                window.location.href = targetUrl;
+            };
+
+            // زر تراجع
+            cancelBtn.onclick = function() {
+                modal.style.display = "none";
+            };
+        }
+    }
 });

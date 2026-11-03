@@ -248,6 +248,28 @@ footer{
 
 /*Modal windows*/
 
+.modal-header {
+    padding: 14px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
 /* WHO?*/
 .modal-overlay {
     position: fixed;
@@ -274,12 +296,7 @@ footer{
 }
 
 .who-header {
-    background-color: #8ed5f0;
-    padding: 12px 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: white;
+    background-color: #8ed5f0 !important;
 }
 
 .who-header .modal-title {
@@ -416,4 +433,184 @@ footer{
 .lang-level {
     font-size: 11px;
     color: #888888;
+}
+
+/* FIND MEEEEEEEH*/
+.find-me-custom-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 25px;
+    position: relative;
+    padding: 20px 10px 10px 10px;
+    direction: rtl;
+    font-family: 'Playpen Sans Arabic', cursive, sans-serif;
+}
+
+.find-me-right-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: right;
+}
+
+.find-me-main-title {
+    font-size: 34px;
+    color: #383838;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.find-me-sub-text {
+    font-size: 14px;
+    color: #777;
+}
+
+.find-me-left-icons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 20px;
+    align-items: center;
+    justify-items: center;
+}
+
+.social-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.social-item:hover {
+    transform: scale(1.08);
+}
+
+.social-img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 6px;
+}
+
+.social-handle {
+    font-size: 13px;
+    color: #383838;
+    font-weight: 700;
+    direction: ltr;
+}
+
+.email-section-wrapper {
+    grid-column: span 2;
+    position: relative;
+    margin-top: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.email-envelope-img {
+    position: absolute;
+    right: -15px; /* تثبيت الموضع على اليمين/اليسار */
+    top: -20px;
+    width: 55px;
+    height: auto;
+    z-index: 3;
+    transform: rotate(-12deg);
+}
+
+.email-green-card {
+    background-color: #9cd4a3;
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    box-shadow: -6px 6px 0px #81b988; 
+    transition: transform 0.2s ease;
+}
+
+.email-green-card:hover {
+    transform: translateY(-2px);
+}
+
+.email-green-card span {
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.find-me-header-theme {
+    background-color: #9cd4a3 !important;
+}
+
+.find-me-header-theme .modal-title {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.find-me-header-theme .close-btn {
+    color: white;
+}
+
+.redirect-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    border-radius: 12px;
+}
+
+.redirect-box {
+    background-color: #ffffff;
+    border: 2px solid #2b2b2b;
+    padding: 20px 30px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 6px 0 #2b2b2b;
+}
+
+.redirect-box p {
+    font-size: 15px;
+    color: #2b2b2b;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.redirect-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.redirect-btn-yes {
+    background-color: #9cd4a3;
+    color: #ffffff;
+    border: 1.5px solid #2b2b2b;
+    padding: 6px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.redirect-btn-no {
+    background-color: #eee;
+    color: #444;
+    border: 1.5px solid #2b2b2b;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
 }
