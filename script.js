@@ -110,11 +110,19 @@ document.addEventListener("DOMContentLoaded", () => {
             modal.style.display = "none";
         }
     });
+
+    //skills
+    const skillsCard = document.getElementById("skills-card");
+    if (skillsCard) {
+        skillsCard.addEventListener("click", () => {
+            openModalWithPage("skills.html", "مهاراتي", "skills-header-theme");
+        });
+    }
 });
 
 //find me clicks 
 document.addEventListener("click", function(e) {
-    const socialItem = e.target.closest(".social-item, .email-bar-wrapper");
+    const socialItem = e.target.closest(".social-item, .email-section-wrapper");
     if (socialItem) {
         const targetUrl = socialItem.getAttribute("data-url");
         const targetName = socialItem.getAttribute("data-name");
@@ -138,5 +146,26 @@ document.addEventListener("click", function(e) {
                 modal.style.display = "none";
             };
         }
+    }
+});
+
+// skills tabs (delegated, because skills.html is loaded into the modal later)
+document.addEventListener("click", function(e) {
+    const tab = e.target.closest(".skills-tab");
+    if (tab) {
+        const container = tab.closest(".skills-container");
+        const target = tab.getAttribute("data-tab");
+
+        container.querySelectorAll(".skills-tab").forEach(t => t.classList.remove("active"));
+        container.querySelectorAll(".skills-panel").forEach(p => p.classList.remove("active"));
+
+        tab.classList.add("active");
+        container.querySelector(`.skills-panel[data-panel="${target}"]`).classList.add("active");
+    }
+
+    // just for fun: extensions can be toggled
+    const toggle = e.target.closest(".ext-toggle");
+    if (toggle) {
+        toggle.classList.toggle("on");
     }
 });
