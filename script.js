@@ -72,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
             })
             .then(data => {
                 modalBody.innerHTML = data;
+                drawJourney(modalBody);
                 modalTitle.textContent = title;
                 
                 // header color depending on the card color
@@ -118,6 +119,15 @@ document.addEventListener("DOMContentLoaded", () => {
             openModalWithPage("skills.html", "مهاراتي", "skills-header-theme");
         });
     }
+
+    // experience
+    const expCard = document.getElementById("exp-card");
+    if (expCard) {
+        expCard.addEventListener("click", () => {
+            openModalWithPage("experience.html", "خبرات وحركات", "exp-header-theme");
+        });
+    }
+
 });
 
 //find me clicks 
@@ -167,5 +177,105 @@ document.addEventListener("click", function(e) {
     const toggle = e.target.closest(".ext-toggle");
     if (toggle) {
         toggle.classList.toggle("on");
+    }
+});
+
+// experience (history) page
+function filterHistory(container) {
+    const activeFilter = container.querySelector(".history-filter.active").getAttribute("data-filter");
+    const query = container.querySelector(".history-search-input").value.trim().toLowerCase();
+    let anyVisible = false;
+
+    container.querySelectorAll(".history-group").forEach(group => {
+        let groupVisible = false;
+        group.querySelectorAll(".history-item").forEach(item => {
+            const typeOk = activeFilter === "all" || item.getAttribute("data-type") === activeFilter;
+            const textOk = item.textContent.toLowerCase().includes(query);
+            const show = typeOk && textOk;
+            item.style.display = show ? "" : "none";
+            if (show) groupVisible = true;
+        });
+        group.style.display = groupVisible ? "" : "none";
+        if (groupVisible) anyVisible = true;
+    });
+
+    container.querySelector(".history-empty").style.display = anyVisible ? "none" : "block";
+}
+
+document.addEventListener("click", function(e) {
+    // open / close an entry
+    const row = e.target.closest(".history-row");
+    if (row) {
+        row.closest(".history-item").classList.toggle("open");
+    }
+
+    // filters
+    const filterBtn = e.target.closest(".history-filter");
+    if (filterBtn) {
+        const container = filterBtn.closest(".history-container");
+        container.querySelectorAll(".history-filter").forEach(b => b.classList.remove("active"));
+        filterBtn.classList.add("active");
+        filterHistory(container);
+    }
+});
+
+// search while typing
+document.addEventListener("input", function(e) {
+    if (e.target.classList.contains("history-search-input")) {
+        filterHistory(e.target.closest(".history-container"));
+    }
+});
+
+// journey bars + durations for the history page
+function arabicDuration(months) {
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    const y = years === 0 ? "" : years === 1 ? "سنة" : years === 2 ? "سنتين" : years <= 10 ? years + " سنوات" : years + " سنة";
+    const m = rest === 0 ? "" : rest === 1 ? "شهر" : rest === 2 ? "شهرين" : rest <= 10 ? rest + " شهور" : rest + " شهر";
+    return y && m ? y + " و" + m : y || m;
+}
+
+function drawJourney(root) {
+    const items = root.querySelectorAll(".history-item[data-start][data-end]");
+    if (items.length === 0) return;
+
+    const toMonths = d => { const [y, m] = d.split("-").map(Number); return y * 12 + (m - 1); };
+    let min = Infinity, max = -Infinity;
+    items.forEach(item => {
+        min = Math.min(min, toMonths(item.dataset.start));
+        max = Math.max(max, toMonths(item.dataset.end));
+    });
+    const total = max - min + 1;
+
+    items.forEach(item => {
+        const start = toMonths(item.dataset.start);
+        const end = toMonths(item.dataset.end);
+        const length = end - start + 1;
+
+        const fill = item.querySelector(".journey-fill");
+        if (fill) {
+            fill.style.right = ((start - min) / total * 100) + "%";
+            fill.style.width = (length / total * 100) + "%";
+            if (length === 1) fill.classList.add("dot");
+        }
+
+        // add "10/2023 – 06/2026 · سنتين و9 شهور" to long entries
+        if (length > 1) {
+            const fmt = d => d.split("-").reverse().join("/");
+            const site = item.querySelector(".history-site");
+            site.textContent += " · " + fmt(item.dataset.start) + " – " + fmt(item.dataset.end) + " · " + arabicDuration(length);
+        }
+    });
+}
+
+// picture viewer
+document.addEventListener("click", function(e) {
+    const pic = e.target.closest(".history-gallery img");
+    const viewer = document.querySelector(".photo-viewer");
+    if (pic && viewer) {
+        viewer.querySelector("img").src = pic.src;
+        viewer.classList.add("show");
+    } else if (viewer && e.target.closest(".photo-viewer")) {
+        viewer.classList.remove("show");
     }
 });
