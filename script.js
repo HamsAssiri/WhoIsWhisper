@@ -159,7 +159,7 @@ document.addEventListener("click", function(e) {
         const cancelBtn = document.getElementById("cancel-go-btn");
 
         if (modal && msg) {
-            msg.textContent = `يرغب متصفح همس بالانتقال إلى ${targetName}`;
+            msg.textContent = `يرغب المتصفح بالانتقال إلى ${targetName}`;
             modal.style.display = "flex";
 
             // زر يلا !
