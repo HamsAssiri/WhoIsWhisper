@@ -1723,3 +1723,255 @@ body.intro footer {
     cursor: pointer;
     white-space: nowrap;
 }
+
+/* RESPONSIVE: tablets and phones */
+
+/* tablets and small laptops*/
+@media (max-width: 1024px) {
+    .url-bar {
+        min-width: 0;
+        width: 38vw;
+        font-size: 17px;
+    }
+
+    .profile-avatar img {
+        width: 54px;
+        height: 54px;
+    }
+
+    .header-logo img {
+        height: 46px;
+    }
+
+    .modal-window {
+        width: 94%;
+    }
+}
+
+/* phones*/
+@media (max-width: 768px) {
+
+    /* browser bar: address on top, buttons underneath (like a phone browser) */
+    .browser-header {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "url   url"
+            "left  right";
+        row-gap: 6px;
+        padding: 10px 12px 6px;
+        margin: 10px 6px 0;
+    }
+
+    .url-bar {
+        grid-area: url;
+        width: 100%;
+        font-size: 15px;
+        padding: 6px 14px;
+    }
+
+    .header-left  { grid-area: left; }
+    .header-right { grid-area: right; gap: 4px; }
+
+    .icon-btn {
+        font-size: 20px;
+    }
+
+    .btn-img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .profile-avatar img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .header-logo img {
+        height: 32px;
+    }
+
+    /* title + search */
+    .hero-title {
+        font-size: 46px;
+        margin-bottom: 22px;
+    }
+
+    .search-box {
+        width: 90%;
+    }
+
+    /* cards: two per row, last one centered */
+    .cards-section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 155px));
+        justify-content: center;
+        gap: 26px 22px;
+        padding: 0 12px;
+    }
+
+    .cards-row {
+        display: contents;
+    }
+
+    .bottom-row .card-wrapper:last-child {
+        grid-column: span 2;
+        justify-self: center;
+        width: 155px;
+    }
+
+    .card-main {
+        width: 100%;
+        font-size: 18px;
+        padding: 26px 8px;
+    }
+
+    /* windows become bottom-friendly sheets */
+    .modal-overlay {
+        padding: 120px 8px 8px;
+        align-items: flex-start;
+    }
+
+    .modal-window {
+        width: 100%;
+        max-height: calc(100vh - 135px);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-body {
+        padding: 22px 18px;
+        overflow-y: auto;
+    }
+
+    /* skills: tabs strip follows the new padding */
+    .skills-tabs {
+        margin: -22px -18px 0;
+        padding: 6px 10px 0;
+    }
+
+    .skills-tab {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    /* who */
+    .who-top-section {
+        flex-direction: column-reverse;
+        gap: 18px;
+    }
+
+    .who-card-img-wrapper {
+        justify-content: center;
+    }
+
+    .who-title-extend {
+        font-size: 32px;
+    }
+
+    .who-bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .who-col-title {
+        font-size: 22px;
+    }
+
+    /* find me */
+    .find-me-custom-container {
+        grid-template-columns: 1fr;
+    }
+
+    .find-me-main-title {
+        font-size: 26px;
+    }
+
+    .email-section-wrapper {
+        grid-column: span 1;
+    }
+
+    .social-img {
+        width: 52px;
+        height: 52px;
+    }
+
+    /* experience */
+    .history-container,
+    .works-container {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .history-row {
+        gap: 10px;
+        padding: 10px 4px;
+    }
+
+    .history-time {
+        width: 46px;
+        font-size: 11px;
+    }
+
+    .history-details {
+        padding: 4px 10px 16px;
+    }
+
+    /* works */
+    .works-address {
+        top: -22px;   /* sticks to the top of the scrolling window */
+        padding-top: 6px;
+    }
+
+    .folders {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .shortcuts,
+    .diagrams {
+        grid-template-columns: 1fr;
+    }
+
+    .design-img {
+        height: 95px;
+    }
+
+    .download {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .download-name {
+        font-size: 13px;
+    }
+
+    /* footer + messages */
+    footer {
+        padding: 0 16px;
+        text-align: center;
+    }
+
+    .toast {
+        max-width: 90vw;
+        text-align: center;
+    }
+}
+
+/* very small phones*/
+@media (max-width: 380px) {
+    .hero-title {
+        font-size: 38px;
+    }
+
+    .cards-section {
+        grid-template-columns: repeat(2, minmax(0, 140px));
+    }
+
+    .bottom-row .card-wrapper:last-child {
+        width: 140px;
+    }
+
+    .card-main {
+        font-size: 16px;
+    }
+}
