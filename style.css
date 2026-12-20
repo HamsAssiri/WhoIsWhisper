@@ -5,6 +5,16 @@
     padding: 0;
 }
 
+/*fonts: handwriting for titles, a calm font for reading*/
+:root {
+    --font-hand: 'Playpen Sans Arabic', cursive, sans-serif;
+    --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+}
+
 /*Header*/
 .browser-header {
     background-color: #6e6e6e;
@@ -13,13 +23,10 @@
     align-items: center;
     direction: ltr;
     padding: 10px 20px;
-    border-radius: 12px 12px 0px 0px;
     font-family: sans-serif;
     color:white;
-    margin-top: 25px;
-    margin-left: 10px;
-    margin-right: 10px;
-    position: relative;
+    position: sticky;   /* glued to the top, stays while scrolling */
+    top: 0;
     z-index: 1001;   /* stays above the window's dark overlay, like a real browser toolbar */
 }
 
@@ -304,7 +311,7 @@ footer{
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     overflow: hidden;
     direction: rtl;
-    font-family: 'Playpen Sans Arabic', cursive, sans-serif;
+    font-family: var(--font-body);
 }
 
 .who-header {
@@ -455,7 +462,7 @@ footer{
     position: relative;
     padding: 20px 10px 10px 10px;
     direction: rtl;
-    font-family: 'Playpen Sans Arabic', cursive, sans-serif;
+    font-family: var(--font-body);
 }
 
 .find-me-right-text {
@@ -1586,7 +1593,7 @@ img.zoomable {
     transform: translate(-50%, 20px);
     background-color: #2b2b2b;
     color: #ffffff;
-    font-family: 'Playpen Sans Arabic', cursive, sans-serif;
+    font-family: var(--font-body);
     font-size: 15px;
     padding: 10px 22px;
     border-radius: 30px;
@@ -1691,7 +1698,7 @@ body.intro footer {
     box-shadow: -5px 5px 0 #fca5ba;
     padding: 14px 16px;
     direction: rtl;
-    font-family: 'Playpen Sans Arabic', cursive, sans-serif;
+    font-family: var(--font-body);
     z-index: 2500;
     transform: translateY(150%);
     transition: transform 0.4s ease;
@@ -1759,7 +1766,6 @@ body.intro footer {
             "left  right";
         row-gap: 6px;
         padding: 10px 12px 6px;
-        margin: 10px 6px 0;
     }
 
     .url-bar {
@@ -1974,4 +1980,19 @@ body.intro footer {
     .card-main {
         font-size: 16px;
     }
+}
+
+/*FONTS: titles keep the handwriting*/
+.hero-title,
+.card-main,
+footer,
+.modal-title,
+.who-title-extend,
+.who-col-title,
+.find-me-main-title,
+.history-date,
+.folder-name,
+.shortcut-name,
+.design-head h4 {
+    font-family: var(--font-hand);
 }

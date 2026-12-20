@@ -139,7 +139,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 //find me clicks 
 document.addEventListener("click", function(e) {
-    const socialItem = e.target.closest(".social-item, .email-section-wrapper");
+    const emailBox = e.target.closest(".email-section-wrapper");
+    if (emailBox) {
+        const email = emailBox.querySelector(".email-green-card span").textContent.trim();
+        navigator.clipboard.writeText(email)
+            .then(() => showToast("تم نسخ الإيميل ✓"))
+            .catch(() => showToast("ما قدرت أنسخه جرب انسخه يدويًا ˙◠˙"));
+        return;
+    }
+
+    const socialItem = e.target.closest(".social-item");
     if (socialItem) {
         const targetUrl = socialItem.getAttribute("data-url");
         const targetName = socialItem.getAttribute("data-name");
