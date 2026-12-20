@@ -16,8 +16,8 @@
         <header class="browser-header"> 
           
             <div class="header-left">
-                <button class="icon-btn">〈 </button>
-                <button class="icon-btn"> ★ </button>    
+                <button class="icon-btn" id="back-btn" title="رجوع">〈 </button>
+                <button class="icon-btn star-btn" id="star-btn" title="أضف للمفضلة">☆</button>
             </div>
 
             <div class="url-bar">
@@ -26,22 +26,25 @@
                     <span class="lock-icon">🔒︎</span>
                     <span class="url-text">Whisper.com</span>
                 </div>
-                <button class="refresh-btn">↻</button>
+                <button class="refresh-btn" id="reload-btn" title="تحديث">↻</button>
             </div>
 
             <div class="header-right">
-            <button class="icon-btn">
-                 <img src="pics/share.png" alt="share button" class="btn-img" >
-             </button>
-             <button class="icon-btn">🞢</button> 
+                <button class="icon-btn" id="share-btn" title="شارك الموقع">
+                    <img src="pics/share.png" alt="share button" class="btn-img">
+                </button>
+                <button class="icon-btn" id="new-tab-btn" title="تاب جديد">🞢</button>
                 <div class="profile-avatar">
-                    <img src="pics/avatar.png" alt="Whisper Avatar">
+                    <img src="pics/Avatar.png" alt="Whisper Avatar">
                 </div>
                 <div class="header-logo">
-                    <img src="pics/header-logo.png" alt="Whisper Logo">
-            </div>
+                    <img src="pics/Header-logo.png" alt="Whisper Logo">
+                </div>
             </div>
         </header>
+
+        <!-- small message that pops at the bottom -->
+        <div class="toast" id="toast"></div>
 
         <main>
             <!--Title & Search bar-->

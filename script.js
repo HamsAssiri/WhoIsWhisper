@@ -319,3 +319,84 @@ document.addEventListener("click", function(e) {
         showWorksView(container, worksHistory.pop() || "home");
     }
 });
+
+// header extras
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toast.hideTimer);
+    toast.hideTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // star: just for looks
+    const starBtn = document.getElementById("star-btn");
+    starBtn.addEventListener("click", () => {
+        const starred = starBtn.classList.toggle("starred");
+        starBtn.textContent = starred ? "★" : "☆";
+        if (starred) showToast("انضفت للمفضلة ⋆˙⟡");
+    });
+
+    // share: real sharing on phones, copy link on computers
+    const shareBtn = document.getElementById("share-btn");
+    shareBtn.addEventListener("click", async () => {
+        const shareData = {
+            title: "هُنا همس",
+            text: "تعرّف على همس 🫧",
+            url: window.location.href
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (err) {
+                // user closed the share menu: do nothing
+            }
+        } else {
+            try {
+                await navigator.clipboard.writeText(shareData.url);
+                showToast("تم نسخ الرابط ✓ ");
+            } catch (err) {
+                showToast("ما قدرت أنسخ الرابط ˙◠˙");
+            }
+        }
+    });
+});
+
+// back, new tab and reload
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("info-modal");
+
+    // back: works like a real back button inside the site
+    const backBtn = document.getElementById("back-btn");
+    backBtn.addEventListener("click", () => {
+        const worksBack = document.querySelector(".works-back.show");
+
+        if (modal.style.display === "flex" && worksBack) {
+            worksBack.click();                 // inside a works folder: go up one level
+        } else if (modal.style.display === "flex") {
+            modal.style.display = "none";      // a window is open: close it
+        } else {
+            showToast("هذي أول صفحة! ما فيه شي ورا •ᴗ•");
+            backBtn.classList.remove("shake");
+            void backBtn.offsetWidth;          // restarts the animation
+            backBtn.classList.add("shake");
+        }
+    });
+
+    // "+": the new tab joke
+    const newTabBtn = document.getElementById("new-tab-btn");
+    newTabBtn.addEventListener("click", () => {
+        showToast("فتحنا لك تاب جديد •ᴗ• بس ارجع لنا!");
+        setTimeout(() => window.open("https://www.google.com", "_blank", "noopener"), 700);
+    });
+
+    // reload: spins, then really reloads
+    const reloadBtn = document.getElementById("reload-btn");
+    reloadBtn.addEventListener("click", () => {
+        reloadBtn.classList.add("spinning");
+        setTimeout(() => location.reload(), 600);
+    });
+});
