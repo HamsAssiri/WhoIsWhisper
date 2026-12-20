@@ -40,8 +40,6 @@ function typeEffect() {
     setTimeout(typeEffect,typeSpeed);
 }
 
-document.addEventListener("DOMContentLoaded", typeEffect);
-
 // footer date
 document.addEventListener("DOMContentLoaded", () => {
     const dateElement = document.getElementById("current-date");
@@ -400,3 +398,79 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => location.reload(), 600);
     });
 });
+
+// intro: typing Whisper.com, loading, then the page shows up 
+document.addEventListener("DOMContentLoaded", () => {
+    const body = document.body;
+    const urlText = document.getElementById("url-text");
+    const loadLine = document.getElementById("load-line");
+    const fullUrl = "Whisper.com";
+    const timers = [];
+    let finished = false;
+
+    function finishIntro() {
+        if (finished) return;
+        finished = true;
+        timers.forEach(clearTimeout);
+
+        urlText.textContent = fullUrl;
+        urlText.classList.remove("typing");
+        loadLine.classList.remove("loading");
+        body.classList.remove("intro");
+
+        // page parts rise one after another
+        const parts = document.querySelectorAll(".hero-title, .search-box, .card-wrapper, footer");
+        parts.forEach((el, i) => {
+            el.style.animationDelay = (i * 0.08) + "s";
+            el.classList.add("rise-in");
+        });
+
+        typeEffect();          // start the greetings in the search bar
+        showDeviceNotice();
+    }
+
+    // people who prefer less motion skip the intro
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finishIntro();
+        return;
+    }
+
+    // 1) type the address
+    urlText.textContent = "";
+    urlText.classList.add("typing");
+    for (let i = 1; i <= fullUrl.length; i++) {
+        timers.push(setTimeout(() => {
+            urlText.textContent = fullUrl.substring(0, i);
+        }, 400 + i * 90));
+    }
+
+    // 2) "enter" then loading line
+    const typingEnd = 400 + fullUrl.length * 90;
+    timers.push(setTimeout(() => {
+        urlText.classList.remove("typing");
+        loadLine.classList.add("loading");
+    }, typingEnd + 250));
+
+    // 3) show the page
+    timers.push(setTimeout(finishIntro, typingEnd + 1250));
+
+    // a click or key skips the intro
+    document.addEventListener("click", finishIntro, { once: true });
+    document.addEventListener("keydown", finishIntro, { once: true });
+});
+
+// "best on desktop" notice
+function showDeviceNotice() {
+    let dismissed = false;
+    try { dismissed = localStorage.getItem("deviceNoticeSeen") === "yes"; } catch (e) {}
+
+    if (window.innerWidth >= 1024 || dismissed) return;
+
+    const notice = document.getElementById("device-notice");
+    setTimeout(() => notice.classList.add("show"), 900);
+
+    document.getElementById("device-ok").addEventListener("click", () => {
+        notice.classList.remove("show");
+        try { localStorage.setItem("deviceNoticeSeen", "yes"); } catch (e) {}
+    });
+}

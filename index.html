@@ -11,7 +11,8 @@
         <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@100..800&display=swap" rel="stylesheet">
     </head>
 
-    <body>
+    <!-- intro & Main body -->
+    <body class="intro">
         <!--browser bar-->
         <header class="browser-header"> 
           
@@ -24,7 +25,7 @@
                 <span class="text-size">aA</span> 
                 <div class="url-center"> 
                     <span class="lock-icon">🔒︎</span>
-                    <span class="url-text">Whisper.com</span>
+                    <span class="url-text" id="url-text">Whisper.com</span>
                 </div>
                 <button class="refresh-btn" id="reload-btn" title="تحديث">↻</button>
             </div>
@@ -41,10 +42,19 @@
                     <img src="pics/Header-logo.png" alt="Whisper Logo">
                 </div>
             </div>
+             <!-- loading line for the intro -->
+            <div class="load-line" id="load-line"></div>
         </header>
 
         <!-- small message that pops at the bottom -->
         <div class="toast" id="toast"></div>
+
+        <!-- cookies banner -->
+        <div class="device-notice" id="device-notice">
+            <span class="device-icon">☕︎</span>
+            <p>الموقع مصمم على شاشة اللابتوب، فالتجربة أفضل على الشاشات الكبيرة… بس عادي يشتغل على الجوال بعد 🫧</p>
+            <button class="device-ok" id="device-ok">تمام!</button>
+        </div>
 
         <main>
             <!--Title & Search bar-->
