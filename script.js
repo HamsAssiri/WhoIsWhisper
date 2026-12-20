@@ -128,6 +128,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+        // works
+    const worksCard = document.getElementById("works-card");
+    if (worksCard) {
+        worksCard.addEventListener("click", () => {
+            worksHistory.length = 0;
+            openModalWithPage("works.html", "أعمال واشياء", "works-header-theme");
+        });
+    }
+
 });
 
 //find me clicks 
@@ -270,12 +279,43 @@ function drawJourney(root) {
 
 // picture viewer
 document.addEventListener("click", function(e) {
-    const pic = e.target.closest(".history-gallery img");
+    const pic = e.target.closest(".history-gallery img, img.zoomable");
     const viewer = document.querySelector(".photo-viewer");
     if (pic && viewer) {
         viewer.querySelector("img").src = pic.src;
         viewer.classList.add("show");
     } else if (viewer && e.target.closest(".photo-viewer")) {
         viewer.classList.remove("show");
+    }
+});
+
+// works (bookmarks) page navigation
+const worksHistory = [];
+
+function showWorksView(container, viewName) {
+    container.querySelectorAll(".works-view").forEach(v => v.classList.remove("active"));
+    const view = container.querySelector(`.works-view[data-view="${viewName}"]`);
+    view.classList.add("active");
+
+    container.querySelector(".works-path").textContent = view.getAttribute("data-path");
+    container.querySelector(".works-back").classList.toggle("show", viewName !== "home");
+    container.scrollTop = 0;
+}
+
+document.addEventListener("click", function(e) {
+    // open a folder
+    const goBtn = e.target.closest("[data-go]");
+    if (goBtn) {
+        const container = goBtn.closest(".works-container");
+        const current = container.querySelector(".works-view.active").getAttribute("data-view");
+        worksHistory.push(current);
+        showWorksView(container, goBtn.getAttribute("data-go"));
+    }
+
+    // back button
+    const back = e.target.closest(".works-back");
+    if (back) {
+        const container = back.closest(".works-container");
+        showWorksView(container, worksHistory.pop() || "home");
     }
 });
