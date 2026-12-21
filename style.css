@@ -1542,7 +1542,7 @@ img.zoomable {
     justify-content: center;
     font-size: 12px;
     font-weight: 800;
-    color: #ffffff;
+    color: #000000;
     background-color: #9fe8a4;
     border: 2px solid var(--ink);
     border-radius: 6px 14px 6px 6px;   /* folded-corner look */
@@ -1550,7 +1550,7 @@ img.zoomable {
 }
 
 .file-cover-empty {
-    background-color: #caf6db;
+    background-color: #a6dbba;
     font-size: 22px;
 }
 
@@ -1594,7 +1594,7 @@ img.zoomable {
     font-weight: 800;
     color: var(--ink);
     text-decoration: none;
-    background-color: #9fe8a4;
+    background-color: #a6dbba;
     border: 2px solid var(--ink);
     border-radius: 14px;
     padding: 12px;
