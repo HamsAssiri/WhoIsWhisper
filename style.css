@@ -7,8 +7,8 @@
 
 :root {
     /* fonts: handwriting for titles, a calm font for reading */
-    --font-hand: 'Playpen Sans Arabic', cursive, sans-serif;
-    --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-hand: 'Playpen Sans Arabic', 'Noto Emoji', cursive, sans-serif;
+    --font-body: 'IBM Plex Sans Arabic', 'Noto Emoji', system-ui, sans-serif;
 
     /* colors */
     --ink: #2b2b2b;
@@ -346,7 +346,7 @@ footer {
     justify-content: center;
     align-items: center;
     z-index: 1000;
-    padding-top: 110px;   /* keeps the window below the browser bar */
+    padding-top: calc(var(--header-h, 100px) + 16px);   /* keeps the window below the browser bar */
 }
 
 .modal-window {
@@ -359,6 +359,10 @@ footer {
     overflow: hidden;
     direction: rtl;
     font-family: var(--font-body);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - var(--header-h, 100px) - 40px);
 }
 
 .modal-header {
@@ -367,6 +371,7 @@ footer {
     justify-content: space-between;
     align-items: center;
     color: white;
+    flex-shrink: 0;
 }
 
 .modal-title {
@@ -387,6 +392,13 @@ footer {
     padding: var(--s4) 40px;
     font-size: var(--fs-md);
     line-height: 1.8;
+    flex: 1 1 auto;
+    min-height: 0;                       /* lets the body scroll inside the window */
+    overflow-y: auto;
+    overscroll-behavior: contain;        /* scrolling stops at the window, not the page */
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #f4698d transparent;
 }
 
 /* header colors for each window */
@@ -958,8 +970,6 @@ img.zoomable {
 
 /* EXPERIENCE  */
 .history-container {
-    max-height: 60vh;
-    overflow-y: auto;
     padding-left: 6px;
 }
 
@@ -1211,8 +1221,6 @@ img.zoomable {
 
 /* WORKS  */
 .works-container {
-    max-height: 62vh;
-    overflow-y: auto;
     padding-left: 6px;
 }
 
@@ -1223,7 +1231,8 @@ img.zoomable {
     gap: 10px;
     margin-bottom: 20px;
     position: sticky;
-    top: 0;
+    top: calc(var(--s4) * -1);   /* sticks to the top of the window while scrolling */
+    padding-top: 6px;
     background-color: #ffffff;
     padding-bottom: 8px;
     z-index: 2;
@@ -1850,23 +1859,21 @@ body.intro footer {
         padding: var(--s3) var(--s1);
     }
 
-    /* windows fill the screen under the browser bar */
+     /* every window is the same size: the screen under the browser bar */
     .modal-overlay {
-        padding: 120px 8px 8px;
+        padding: calc(var(--header-h, 100px) + 8px) 8px 8px;
         align-items: flex-start;
     }
 
     .modal-window {
         width: 100%;
-        max-height: calc(100vh - 135px);
-        display: flex;
-        flex-direction: column;
+        height: calc(100dvh - var(--header-h, 100px) - 20px);
+        max-height: none;
         box-shadow: -5px 5px 0 var(--ink);
     }
 
     .modal-body {
         padding: var(--s3) var(--s2);
-        overflow-y: auto;
     }
 
     /* skills: tabs strip follows the phone padding */
@@ -1928,12 +1935,7 @@ body.intro footer {
     }
 
     /* experience + works scroll with the window */
-    .history-container,
-    .works-container {
-        max-height: none;
-        overflow: visible;
-    }
-
+    
     .history-row {
         gap: 10px;
         padding: 10px 4px;
@@ -1948,8 +1950,7 @@ body.intro footer {
     }
 
     .works-address {
-        top: -22px;   /* sticks to the top of the scrolling window */
-        padding-top: 6px;
+        top: calc(var(--s3) * -1);
     }
 
     .folders {
@@ -1992,5 +1993,72 @@ body.intro footer {
 
     .card-main {
         font-size: 16px;
+    }
+}
+
+/* SCROLL HINTS, PAGE LOCK + BLACK & WHITE EMOJI*/
+
+/* the page behind an open window doesn't move */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* skills tabs stay on top while the window scrolls */
+.skills-tabs {
+    position: sticky;
+    top: calc(var(--s4) * -1);
+    z-index: 3;
+}
+
+/* content fades at the bottom when there is more to scroll */
+.modal-body.more-below {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+            mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+}
+
+/* rows that scroll sideways fade at the end */
+.skills-tabs.more-side,
+.history-gallery.more-side {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+            mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+}
+
+/* "scroll down" chip */
+.scroll-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--ink);
+    color: #ffffff;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 5;
+}
+
+.scroll-hint.show {
+    opacity: 1;
+    animation: hintBounce 1.4s ease-in-out infinite;
+}
+
+@keyframes hintBounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50%      { transform: translate(-50%, 5px); }
+}
+
+/* emoji in black & white everywhere */
+.emo {
+    font-family: 'Noto Emoji', var(--font-body);
+    font-weight: 400;
+    font-style: normal;
+}
+
+@media (max-width: 768px) {
+    .skills-tabs {
+        top: calc(var(--s3) * -1);
     }
 }

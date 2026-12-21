@@ -72,11 +72,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 modalBody.innerHTML = data;
                 drawJourney(modalBody);
                 modalTitle.textContent = title;
-                
                 // header color depending on the card color
                 modalHeader.className = "modal-header " + headerClass;
-                
                 modal.style.display = "flex";
+                requestAnimationFrame(updateScrollHints);
+
+                //for the email
+                fillEmail(modalBody);
+                monoEmoji(modalBody);
+                modalBody.scrollTop = 0;
             })
             .catch(error => {
                 console.error("خطأ:", error);
@@ -331,6 +335,7 @@ document.addEventListener("click", function(e) {
 function showToast(message) {
     const toast = document.getElementById("toast");
     toast.textContent = message;
+    monoEmoji(toast);
     toast.classList.add("show");
     clearTimeout(toast.hideTimer);
     toast.hideTimer = setTimeout(() => toast.classList.remove("show"), 2200);
@@ -483,3 +488,88 @@ function showDeviceNotice() {
         try { localStorage.setItem("deviceNoticeSeen", "yes"); } catch (e) {}
     });
 }
+
+//  email: written by JavaScript so it is not in the HTML for bots 
+const EMAIL_PARTS = ["hams.a.b.assiri", "hotmail.com"];
+
+function fillEmail(root) {
+    root.querySelectorAll(".email-text").forEach(el => {
+        el.textContent = EMAIL_PARTS.join("@");
+    });
+}
+
+// black & white emoji on every device
+// wraps every emoji / symbol in <span class="emo"> that uses the "Noto Emoji" font
+const EMOJI_RUN = /(?:\p{Extended_Pictographic}|[\u2190-\u21FF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF])[\uFE0E\uFE0F\u0308]*/gu;
+
+function monoEmoji(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+            const parent = node.parentElement;
+            if (!parent || parent.closest("script, style, input, textarea, .emo")) return NodeFilter.FILTER_REJECT;
+            EMOJI_RUN.lastIndex = 0;
+            return EMOJI_RUN.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(node => {
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        node.nodeValue.replace(EMOJI_RUN, (match, offset) => {
+            if (offset > last) frag.appendChild(document.createTextNode(node.nodeValue.slice(last, offset)));
+            const span = document.createElement("span");
+            span.className = "emo";
+            span.textContent = match.replace(/\uFE0F/g, "\uFE0E");   // ask for the text style
+            frag.appendChild(span);
+            last = offset + match.length;
+        });
+        if (last < node.nodeValue.length) frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+        node.replaceWith(frag);
+    });
+}
+
+//  scrolling: one scroll area per window, hints when there is more 
+function updateScrollHints() {
+    const body = document.getElementById("modal-body");
+    const hint = document.getElementById("scroll-hint");
+    if (!body) return;
+
+    // vertical: the window body
+    const moreBelow = body.scrollTop + body.clientHeight < body.scrollHeight - 6;
+    body.classList.toggle("more-below", moreBelow);
+    if (hint) hint.classList.toggle("show", moreBelow && body.scrollTop < 20);
+
+    // sideways: tabs and picture rows (RTL: scrollLeft goes negative)
+    document.querySelectorAll(".skills-tabs, .history-gallery").forEach(row => {
+        const left = Math.abs(row.scrollLeft);
+        row.classList.toggle("more-side", left + row.clientWidth < row.scrollWidth - 6);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".browser-header");
+    const modal = document.getElementById("info-modal");
+
+    // the real header height, so windows always fit under it
+    const setHeaderHeight = () => {
+        document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+        updateScrollHints();
+    };
+    setHeaderHeight();
+    window.addEventListener("resize", setHeaderHeight);
+
+    // emoji on the main page
+    monoEmoji(document.body);
+
+    // lock the page behind an open window
+    new MutationObserver(() => {
+        document.body.classList.toggle("modal-open", modal.style.display === "flex");
+    }).observe(modal, { attributes: true, attributeFilter: ["style"] });
+
+    // keep the hints updated
+    document.addEventListener("scroll", updateScrollHints, true);
+    document.addEventListener("click", () => setTimeout(updateScrollHints, 60));
+});
