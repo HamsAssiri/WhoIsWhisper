@@ -43,6 +43,11 @@ body {
     background-size: 22px 22px;
 }
 
+button {
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;   /* no grey flash when tapped */
+}
+
 /* titles keep the handwriting */
 .hero-title,
 .card-main,
