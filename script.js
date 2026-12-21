@@ -290,14 +290,23 @@ function drawJourney(root) {
 
 // picture viewer
 document.addEventListener("click", function(e) {
+    const viewer = document.getElementById("photo-viewer");
+    if (!viewer) return;
+
     const pic = e.target.closest(".history-gallery img, img.zoomable");
-    const viewer = document.querySelector(".photo-viewer");
-    if (pic && viewer) {
-        viewer.querySelector("img").src = pic.src;
+    if (pic) {
+        const big = viewer.querySelector("img");
+        big.src = pic.src;
+        big.alt = pic.alt;
         viewer.classList.add("show");
-    } else if (viewer && e.target.closest(".photo-viewer")) {
-        viewer.classList.remove("show");
+    } else if (viewer.classList.contains("show") && (e.target === viewer || e.target.closest(".photo-close"))) {
+        viewer.classList.remove("show");   // click outside the frame or on ✘
     }
+});
+
+document.addEventListener("keydown", function(e) {
+    const viewer = document.getElementById("photo-viewer");
+    if (e.key === "Escape" && viewer) viewer.classList.remove("show");
 });
 
 // works (bookmarks) page navigation
