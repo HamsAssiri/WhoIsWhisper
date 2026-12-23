@@ -2107,3 +2107,150 @@ body.modal-open {
         top: calc(var(--s3) * -1);
     }
 }
+
+/*  LANGUAGE: the ع / EN button, its hint, and English (LTR)*/
+.url-bar {
+    position: relative;   /* the hint bubble sits under it */
+}
+
+.lang-btn {
+    background: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    min-width: 34px;
+    padding: 2px 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.lang-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* "Prefer English?" bubble */
+.lang-hint {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #ffffff;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--r-sm);
+    box-shadow: -4px 4px 0 #fca5ba;
+    padding: 8px 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 5;
+}
+
+.lang-hint.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* little arrow pointing up at the button */
+.lang-hint::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 14px;
+    width: 12px;
+    height: 12px;
+    background-color: #ffffff;
+    border-left: 2px solid var(--ink);
+    border-top: 2px solid var(--ink);
+    transform: rotate(45deg);
+}
+
+.lang-hint-close {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/*  English: everything reads left to right */
+html.lang-en .hero-section,
+html.lang-en .cards-section,
+html.lang-en footer,
+html.lang-en .modal-window,
+html.lang-en .find-me-custom-container,
+html.lang-en .toast,
+html.lang-en .device-notice {
+    direction: ltr;
+}
+
+html.lang-en .who-bio-wrapper,
+html.lang-en .find-me-right-text,
+html.lang-en .search-input,
+html.lang-en .history-search-input {
+    text-align: left;
+}
+
+html.lang-en .history-time {
+    text-align: left;
+}
+
+/* details line up under the title on the other side */
+html.lang-en .history-details {
+    padding: 4px 10px 16px 115px;
+}
+
+html.lang-en .history-item.open .history-arrow {
+    transform: rotate(90deg);
+}
+
+/* envelope moves to the other corner */
+html.lang-en .email-envelope-img {
+    right: auto;
+    left: -15px;
+    transform: rotate(12deg);
+}
+
+/* extension switches: "on" is on the right */
+html.lang-en .ext-toggle::after {
+    right: auto;
+    left: 2px;
+    transition: left 0.2s;
+}
+
+html.lang-en .ext-toggle.on::after {
+    left: 22px;
+}
+
+/* sideways rows fade on the right end */
+html.lang-en .skills-tabs.more-side,
+html.lang-en .history-gallery.more-side {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+
+@media (max-width: 768px) {
+    html.lang-en .history-details {
+        padding: 4px 10px 16px;
+    }
+
+    .lang-btn {
+        font-size: 12px;
+        min-width: 30px;
+    }
+
+    .lang-hint {
+        font-size: 13px;
+    }
+}

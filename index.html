@@ -30,24 +30,29 @@
         <header class="browser-header"> 
           
             <div class="header-left">
-                <button class="icon-btn" id="back-btn" title="رجوع">〈 </button>
-                <button class="icon-btn star-btn" id="star-btn" title="أضف للمفضلة">☆</button>
+                <button class="icon-btn" id="back-btn" title="رجوع" data-i18n-title="back">〈 </button>
+                <button class="icon-btn star-btn" id="star-btn" title="أضف للمفضلة" data-i18n-title="star">☆</button>
             </div>
 
             <div class="url-bar">
-                <span class="text-size">aA</span> 
+                <button class="lang-btn" id="lang-btn" title="English / عربي">EN</button>
+                <!-- first-visit hint -->
+                <div class="lang-hint" id="lang-hint">
+                    <span>Prefer English? Switch here</span>
+                    <button class="lang-hint-close" id="lang-hint-close" title="Close">✘</button>
+                </div> 
                 <div class="url-center"> 
                     <span class="lock-icon">🔒︎</span>
                     <span class="url-text" id="url-text">Whisper.com</span>
                 </div>
-                <button class="refresh-btn" id="reload-btn" title="تحديث">↻</button>
+                <button class="refresh-btn" id="reload-btn" title="تحديث" data-i18n-title="reload">↻</button>
             </div>
 
             <div class="header-right">
-                <button class="icon-btn" id="share-btn" title="شارك الموقع">
+                <button class="icon-btn" id="share-btn" title="شارك الموقع" data-i18n-title="share">
                     <img src="pics/share.png" alt="share button" class="btn-img">
                 </button>
-                <button class="icon-btn" id="new-tab-btn" title="تاب جديد">+</button>
+                <button class="icon-btn" id="new-tab-btn" title="تاب جديد" data-i18n-title="newTab">+</button>
                 <div class="profile-avatar">
                     <img src="pics/Avatar.png" alt="Whisper Avatar">
                 </div>
@@ -62,7 +67,7 @@
         <!-- picture viewer: one for the whole site, same frame for every picture -->
         <div class="photo-viewer" id="photo-viewer">
             <div class="photo-frame">
-                <button class="photo-close" title="إغلاق">✘</button>
+                <button class="photo-close" title="إغلاق" data-i18n-title="close">✘</button>
                 <img src="" alt="">
             </div>
         </div>
@@ -73,14 +78,14 @@
         <!-- cookies banner -->
         <div class="device-notice" id="device-notice">
             <span class="device-icon">☕︎</span>
-            <p>الموقع مصمم على شاشة اللابتوب، فالتجربة أفضل على الشاشات الكبيرة… بس عادي يشتغل على الجوال بعد 🫧</p>
-            <button class="device-ok" id="device-ok">تمام!</button>
+            <p data-i18n="notice">الموقع مصمم على شاشة اللابتوب، فالتجربة أفضل على الشاشات الكبيرة… بس عادي يشتغل على الجوال بعد 🫧</p>
+            <button class="device-ok" id="device-ok" data-i18n="noticeOk">تمام!</button>
         </div>
 
         <main>
             <!--Title & Search bar-->
             <section class="hero-section">
-              <h1 class="hero-title">هُنا
+              <h1 class="hero-title" data-i18n="hero">هُنا
 
                     <span class="highlight-wrapper">
                         <span class="highlight-name">هــمـــس</span>
@@ -101,19 +106,19 @@
 
                     <div class="card-wrapper card-blue">
                         <button class="card-main" id="who-card">
-                            <span>مين؟</span>
+                            <span data-i18n="who">مين؟</span>
                         </button>
                     </div>
 
                     <div class="card-wrapper card-yellow">
                         <button class="card-main" id="works-card">
-                            <span>أعمال واشياء</span>
+                            <span data-i18n="works">أعمال واشياء</span>
                         </button>
                     </div>
 
                     <div class="card-wrapper card-pink">
                         <button class="card-main" id="exp-card">
-                            <span>خبرات وحركات</span>
+                            <span data-i18n="exp">خبرات وحركات</span>
                         </button>
                     </div>
                 </div>
@@ -122,13 +127,13 @@
                 <div class="cards-row bottom-row">
                     <div class="card-wrapper card-purple">
                         <button class="card-main" id="skills-card">
-                            <span>مهاراتي</span>
+                            <span data-i18n="skills">مهاراتي</span>
                         </button>
                     </div>
 
                     <div class="card-wrapper card-green"> 
                         <button class="card-main" id="find-me-card">
-                            <span>وين تلاقيني؟</span>
+                            <span data-i18n="findme">وين تلاقيني؟</span>
                         </button>
                     </div>
                 </div>
@@ -139,7 +144,7 @@
         </main>
 
         <footer> 
-            <p> شــكــرًا لــزيـارتــك 🫧
+            <p><span data-i18n="footer">شــكــرًا لــزيـارتــك 🫧</span>
                 <span id="current-date">date</span> </p>
         </footer>
 
@@ -158,7 +163,7 @@
                     <!-- content goes here i guess after it has been uploaded -->
                 </div>
                 <!-- shows when there is more to scroll -->
-                <div class="scroll-hint" id="scroll-hint">اسحب لتحت ⌄</div>
+                <div class="scroll-hint" id="scroll-hint" data-i18n="scrollHint">اسحب لتحت ⌄</div>
             </div>
         </div>
 

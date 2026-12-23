@@ -63,7 +63,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // External HTML loading
     function openModalWithPage(pageUrl, title, headerClass) {
-        fetch(pageUrl)
+        lastModal = { pageUrl, title, headerClass };   // remembered for the language switch
+        fetch(LANG === "en" ? "en/" + pageUrl : pageUrl)
             .then(response => {
                 if (!response.ok) throw new Error("تعذر تحميل الصفحة");
                 return response.text();
@@ -71,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .then(data => {
                 modalBody.innerHTML = data;
                 drawJourney(modalBody);
-                modalTitle.textContent = title;
+                modalTitle.textContent = LANG === "en" ? EN.windows[pageUrl] : title;
                 // header color depending on the card color
                 modalHeader.className = "modal-header " + headerClass;
                 modal.style.display = "flex";
@@ -86,6 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.error("خطأ:", error);
             });
     }
+
+    window.openModalWithPage = openModalWithPage;   // the language switch uses it too
 
     // who
     if (whoCard) {
@@ -163,7 +166,9 @@ document.addEventListener("click", function(e) {
         const cancelBtn = document.getElementById("cancel-go-btn");
 
         if (modal && msg) {
-            msg.textContent = `يرغب المتصفح بالانتقال إلى ${targetName}`;
+            msg.textContent = LANG === "en"
+                ? `The browser wants to take you to ${targetName}`
+                : `يرغب المتصفح بالانتقال إلى ${targetName}`;
             modal.style.display = "flex";
 
             // زر يلا !
@@ -274,7 +279,7 @@ function drawJourney(root) {
 
         const fill = item.querySelector(".journey-fill");
         if (fill) {
-            fill.style.right = ((start - min) / total * 100) + "%";
+            fill.style[LANG === "en" ? "left" : "right"] = ((start - min) / total * 100) + "%";
             fill.style.width = (length / total * 100) + "%";
             if (length === 1) fill.classList.add("dot");
         }
@@ -283,7 +288,7 @@ function drawJourney(root) {
         if (length > 1) {
             const fmt = d => d.split("-").reverse().join("/");
             const site = item.querySelector(".history-site");
-            site.textContent += " · " + fmt(item.dataset.start) + " – " + fmt(item.dataset.end) + " · " + arabicDuration(length);
+            site.textContent += " · " + fmt(item.dataset.start) + " – " + fmt(item.dataset.end) + " · " + (LANG === "en" ? englishDuration(length) : arabicDuration(length));
         }
     });
 }
@@ -343,6 +348,7 @@ document.addEventListener("click", function(e) {
 // header extras
 function showToast(message) {
     const toast = document.getElementById("toast");
+    if (LANG === "en") message = EN.toasts[message.trim()] || message;
     toast.textContent = message;
     monoEmoji(toast);
     toast.classList.add("show");
@@ -450,6 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         typeEffect();          // start the greetings in the search bar
         showDeviceNotice();
+        showLangHint();
     }
 
     // people who prefer less motion skip the intro
@@ -581,4 +588,113 @@ document.addEventListener("DOMContentLoaded", () => {
     // keep the hints updated
     document.addEventListener("scroll", updateScrollHints, true);
     document.addEventListener("click", () => setTimeout(updateScrollHints, 60));
+});
+
+// language: Arabic is always the default, English is one click away 
+let LANG = "ar";
+let lastModal = null;
+
+const EN = {
+    // texts on the main page (data-i18n="...")
+    text: {
+        hero: 'Here\'s <span class="highlight-wrapper"><span class="highlight-name">Hams</span></span>',
+        who: "Who?",
+        works: "Things I Made",
+        exp: "Been & Done ",
+        skills: "Skills",
+        findme: "Find Me",
+        footer: "Thanks for stopping by 🫧",
+        notice: "This site was designed on a laptop screen, so it looks best on bigger screens… but it works on phones too 🫧",
+        noticeOk: "Got it!",
+        scrollHint: "Scroll down ⌄"
+    },
+    // button tooltips (data-i18n-title="...")
+    titles: {
+        back: "Back",
+        star: "Add to favorites",
+        reload: "Reload",
+        share: "Share",
+        newTab: "New tab",
+        close: "Close"
+    },
+    // window titles
+    windows: {
+        "who.html": "Who?",
+        "works.html": "Things I Made",
+        "experience.html": "Been There, Done That",
+        "skills.html": "Skills",
+        "find-me.html": "Find Me"
+    },
+    // little messages: the Arabic text in showToast("...") → English
+    toasts: {
+        "تم نسخ الإيميل ✓": "Email copied ✓",
+        "ما قدرت أنسخه جرب انسخه يدويًا ˙◠˙": "Couldn't copy it, try copying it yourself ˙◠˙",
+        "انضفت للمفضلة ⋆˙⟡": "Added to favorites ⋆˙⟡",
+        "تم نسخ الرابط ✓": "Link copied ✓",
+        "ما قدرت أنسخ الرابط ˙◠˙": "Couldn't copy the link ˙◠˙",
+        "هذي أول صفحة! ما فيه شي ورا •ᴗ•": "This is the first page! Nothing back there •ᴗ•",
+        "فتحنا لك تاب جديد •ᴗ• بس ارجع لنا!": "Opened a new tab for you •ᴗ• come back though!"
+    }
+};
+
+function englishDuration(months) {
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    const y = years ? years + (years === 1 ? " year" : " years") : "";
+    const m = rest ? rest + (rest === 1 ? " month" : " months") : "";
+    return y && m ? y + " " + m : y || m;
+}
+
+function setLanguage(lang) {
+    LANG = lang;
+    const html = document.documentElement;
+    html.lang = lang;
+    html.classList.toggle("lang-en", lang === "en");
+
+    // texts
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (el.dataset.ar === undefined) el.dataset.ar = el.innerHTML;   // keep the Arabic once
+        el.innerHTML = lang === "en" ? EN.text[el.dataset.i18n] : el.dataset.ar;
+        monoEmoji(el);
+    });
+
+    // tooltips
+    document.querySelectorAll("[data-i18n-title]").forEach(el => {
+        if (el.dataset.arTitle === undefined) el.dataset.arTitle = el.title;
+        el.title = lang === "en" ? EN.titles[el.dataset.i18nTitle] : el.dataset.arTitle;
+    });
+
+    // the button shows the OTHER language
+    document.getElementById("lang-btn").textContent = lang === "en" ? "ع" : "EN";
+
+    // an open window reloads in the new language
+    const modal = document.getElementById("info-modal");
+    if (lastModal && modal.style.display === "flex") {
+        worksHistory.length = 0;
+        window.openModalWithPage(lastModal.pageUrl, lastModal.title, lastModal.headerClass);
+    }
+}
+
+// first-visit hint under the language button
+function showLangHint() {
+    let seen = false;
+    try { seen = localStorage.getItem("langHintSeen") === "yes"; } catch (e) {}
+    if (seen) return;
+
+    const hint = document.getElementById("lang-hint");
+    setTimeout(() => hint.classList.add("show"), 1200);
+    setTimeout(hideLangHint, 9000);
+}
+
+function hideLangHint() {
+    document.getElementById("lang-hint").classList.remove("show");
+    try { localStorage.setItem("langHintSeen", "yes"); } catch (e) {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("lang-btn").addEventListener("click", () => {
+        hideLangHint();
+        setLanguage(LANG === "ar" ? "en" : "ar");
+    });
+    document.getElementById("lang-hint-close").addEventListener("click", hideLangHint);
 });
